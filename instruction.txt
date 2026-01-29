@@ -1,0 +1,35 @@
+ANTLR4 Setup & Run Instructions
+1. Install Java and check version:
+   > java --version
+
+2. Download ANTLR4 jar file:
+   antlr-4.13.2-complete.jar
+   Save it in: C:\ANTLR4
+
+3. Set Environment Variable:
+   Name: ANTLR_JAR
+   Value: C:\ANTLR4\antlr-4.13.2-complete.jar
+
+4. Add C:\ANTLR4 to PATH.
+
+5. Create antlr.bat file in C:\ANTLR4:
+   @echo off
+   java -jar "%ANTLR_JAR%" %*
+
+6. Write grammar file:
+   Expr.g4
+
+7. Write test input file:
+   input.txt
+   Example:
+   b ^ 5 * 100 + a * (b * 0.97 - c) + (b - c) / 5 * (d ^ 3) + 5 * c ^ 9
+
+8. Run commands in terminal:
+   a) antlr Expr.g4
+   b) javac -cp ".;C:\ANTLR4\antlr-4.13.2-complete.jar" *.java
+   c) java -cp ".;C:\ANTLR4\antlr-4.13.2-complete.jar" org.antlr.v4.gui.TestRig Expr expr -gui input.txt
+
+9. To test invalid input, create invalid.txt:
+   Example:
+   b + * 5
+   Run same command with invalid.txt
